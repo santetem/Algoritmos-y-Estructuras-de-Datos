@@ -1,0 +1,56 @@
+torneo = [
+["Lucia", 8500, 320],
+["Pedro", 12000, 280],
+["Maria", 15000, 310],
+["Juan", 5000, 400],
+["Ana", 20000, 250],
+["Sofia", 17000, 275],
+["Luis", 9000, 360],
+["Dario", 13000, 330],
+]
+
+def mostrar_matriz(matriz):
+    print("\n=== Datos del Torneo ===")
+    for fila in matriz:
+       print(f"Nombre: {fila[0]} | Score: {fila[1]} | Tiempo: {fila[2]}s")
+    print()
+
+def ordenar_por_columna(matriz, columna):
+    n = len(matriz)
+    for i in range(n - 1):
+        for j in range(0, n - i - 1):
+            if matriz[j][columna] > matriz[j + 1][columna]:
+                matriz[j], matriz[j + 1] = matriz[j + 1], matriz[j]
+    return matriz
+
+def buscar_por_nombre(matriz, nombre):
+
+    for fila in matriz:
+        if fila[0].lower() == nombre.lower():
+            return fila
+    return None
+
+mostrar_matriz(torneo)
+print("¿Cómo querés ordenar la matriz?")
+print("1 - Por Nombre")
+print("2 - Por Score")
+print("3 - Por Tiempo Total")
+op = input("Opción: ")
+
+if op == "1":
+    ordenar_por_columna(torneo, 0)
+elif op == "2":
+    ordenar_por_columna(torneo, 1)
+elif op == "3":
+    ordenar_por_columna(torneo, 2)
+
+print("\nMatriz ordenada:")
+mostrar_matriz(torneo)
+
+buscado = input("Ingresá un nombre para buscarlo: ")
+resultado = buscar_por_nombre(torneo, buscado)
+
+if resultado:
+    print(f"\nEncontrado: Nombre={resultado[0]}, Score={resultado[1]}, Tiempo={resultado[2]}s")
+else:
+    print("\nEse nombre no existe en la matriz.")
