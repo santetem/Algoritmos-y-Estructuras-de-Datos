@@ -1,0 +1,11 @@
+tiempo_promedio = calcular_tiempo_promedio(df_torneo)
+
+df_torneo['Diferencia_Promedio'] = abs(df_torneo['Tiempo_Segundos'] - tiempo_promedio)
+
+alumno_cercano = df_torneo.loc[df_torneo['Diferencia_Promedio'].idxmin()]
+
+print("\n-- Análisis de Tiempo de Respuesta --")
+print(f"El Tiempo Promedio de Respuesta es de: {tiempo_promedio:.2f} segundos.")
+print(f"El alumno con el tiempo más cercano al promedio es:")
+print(f"  - Alumno: {alumno_cercano['Alumno']}")
+print(f"  - Tiempo de Respuesta: {alumno_cercano['Tiempo_Segundos']:.2f} segundos (Diferencia: {alumno_cercano['Diferencia_Promedio']:.2f}s)")
